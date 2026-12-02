@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeRonto — Cyberbezpieczeństwo w Ałtajsku</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              bg: '#050505',
+              surface: '#111111',
+              border: '#1f2937',
+              green: '#22c55e',
+              neon: '#00ff66',
+              emerald: '#10b981',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#050505] text-[#d1d5db] font-sans antialiased selection:bg-[#22c55e]/30 selection:text-[#00ff66] overflow-x-hidden">
+
+  <!-- Subtle Background Grid & Glow -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#111827_1px,transparent_1px),linear-gradient(to_bottom,#111827_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#22c55e]/10 blur-[120px] rounded-full"></div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 bg-[#050505]/85 backdrop-blur-md border-b border-[#1f2937]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+
+        <!-- LOGO SLOT (Header) -->
+        <!-- Вставьте свой логотип сюда / Wstaw swoje logo tutaj -->
+        <a href="#" class="flex items-center group focus:outline-none">
+          <div class="h-10 min-w-[40px] px-2 rounded-lg bg-[#111111] border border-[#14532d] flex items-center justify-center shadow-[0_0_15px_rgba(34,197,94,0.2)] group-hover:border-[#22c55e] transition-colors overflow-hidden">
+            <img src="logo.png" alt="Logo" class="h-8 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="hidden text-xs font-mono text-[#22c55e]">LOGO</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+          <a href="#about" data-i18n="nav_about" class="text-gray-300 hover:text-[#22c55e] transition-colors">O nas</a>
+          <a href="#services" data-i18n="nav_services" class="text-gray-300 hover:text-[#22c55e] transition-colors">Usługi</a>
+          <a href="#status" data-i18n="nav_status" class="text-gray-300 hover:text-[#22c55e] transition-colors">Status</a>
+        </nav>
+
+        <!-- Right Controls: Language Switcher & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <!-- Language Switcher -->
+          <div class="inline-flex items-center bg-[#111111] border border-[#1f2937] rounded-lg p-1" role="group" aria-label="Language switcher">
+            <button id="btn-pl" onclick="setLanguage('pl')" class="px-3 py-1.5 text-xs font-mono font-semibold rounded-md transition-all bg-[#22c55e] text-black shadow-[0_0_10px_rgba(34,197,94,0.3)]">
+              Ałtajski
+            </button>
+            <button id="btn-ru" onclick="setLanguage('ru')" class="px-3 py-1.5 text-xs font-mono font-semibold rounded-md transition-all text-gray-400 hover:text-white">
+              Русский
+            </button>
+          </div>
+
+          <!-- Mobile Menu Toggle -->
+          <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-[#111111] border border-[#1f2937] text-gray-300 hover:text-[#22c55e] focus:outline-none" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-[#1f2937] space-y-1">
+        <a href="#about" data-i18n="nav_about" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-[#111111] hover:text-[#22c55e]">O nas</a>
+        <a href="#services" data-i18n="nav_services" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-[#111111] hover:text-[#22c55e]">Usługi</a>
+        <a href="#status" data-i18n="nav_status" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:bg-[#111111] hover:text-[#22c55e]">Status</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- Hero Section -->
+    <section class="pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#14532d] text-[#22c55e] text-xs font-mono font-medium mb-8 shadow-[0_0_20px_rgba(34,197,94,0.15)]">
+        <span class="w-2 h-2 rounded-full bg-[#00ff66] animate-pulse"></span>
+        <span data-i18n="hero_badge">Cyberbezpieczeństwo w Ałtajsku</span>
+      </div>
+
+      <h1 data-i18n="hero_title" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight max-w-4xl mx-auto leading-tight">
+        Chronimy Twój internet w całym Ałtajsku
+      </h1>
+
+      <p data-i18n="hero_subtitle" class="mt-6 text-base sm:text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
+        WeRonto to lider ochrony sieciowej, zabezpieczeń przed atakami DDoS i prywatności cyfrowej dla firm oraz obywateli Ałtajska.
+      </p>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#services" data-i18n="hero_cta_primary" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#22c55e] hover:bg-[#10b981] text-black font-semibold text-sm transition-all shadow-[0_0_25px_rgba(34,197,94,0.35)] hover:shadow-[0_0_35px_rgba(34,197,94,0.5)]">
+          Nasze usługi
+        </a>
+        <a href="#about" data-i18n="hero_cta_secondary" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#111111] hover:bg-[#1a1a1a] text-white border border-[#1f2937] hover:border-[#22c55e]/50 font-semibold text-sm transition-all">
+          O nas
+        </a>
+      </div>
+    </section>
+
+    <!-- Live Ałtajsk Network Status / Stats Bar -->
+    <section id="status" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-20">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Stat 1 -->
+        <div class="bg-[#111111] border border-[#1f2937] rounded-2xl p-6 hover:border-[#14532d] transition-colors">
+          <div class="text-2xl sm:text-3xl font-mono font-bold text-[#22c55e]">99.99%</div>
+          <div data-i18n="stat_1_label" class="mt-2 text-sm text-gray-300 font-medium">Uptime w Ałtajsku</div>
+        </div>
+        <!-- Stat 2 -->
+        <div class="bg-[#111111] border border-[#1f2937] rounded-2xl p-6 hover:border-[#14532d] transition-colors">
+          <div class="text-2xl sm:text-3xl font-mono font-bold text-white">14,200+</div>
+          <div data-i18n="stat_2_label" class="mt-2 text-sm text-gray-300 font-medium">Zablokowanych ataków dzisiaj</div>
+        </div>
+        <!-- Stat 3 -->
+        <div class="bg-[#111111] border border-[#1f2937] rounded-2xl p-6 hover:border-[#14532d] transition-colors">
+          <div class="text-2xl sm:text-3xl font-mono font-bold text-[#22c55e]">&lt; 8 ms</div>
+          <div data-i18n="stat_3_label" class="mt-2 text-sm text-gray-300 font-medium">Opóźnienia w kraju</div>
+        </div>
+        <!-- Stat 4 -->
+        <div class="bg-[#111111] border border-[#1f2937] rounded-2xl p-6 hover:border-[#14532d] transition-colors">
+          <div class="text-2xl sm:text-3xl font-mono font-bold text-white">24/7</div>
+          <div data-i18n="stat_4_label" class="mt-2 text-sm text-gray-300 font-medium">Centrum Operacyjne (SOC)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-16 sm:py-20 border-t border-[#1f2937]/60">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span data-i18n="services_badge" class="text-xs font-mono uppercase tracking-widest text-[#22c55e]">Rozwiązania</span>
+        <h2 data-i18n="services_title" class="mt-2 text-3xl sm:text-4xl font-bold text-white">Nasze usługi ochrony</h2>
+        <p data-i18n="services_subtitle" class="mt-3 text-gray-400 text-sm sm:text-base">
+          Kompleksowe zabezpieczenia zaprojektowane z myślą o infrastrukturze sieciowej Ałtajska.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Service 1: DDoS -->
+        <div class="bg-[#111111] border border-[#1f2937] rounded-2xl p-6 hover:border-[#22c55e]/60 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-[#050505] border border-[#14532d] flex items-center justify-center text-[#22c55e] mb-5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h3 data-i18n="srv_1_title" class="text-lg font-bold text-white">Ochrona DDoS</h3>
+          <p data-i18n="srv_1_desc" class="mt-2 text-sm text-gray-400 leading-relaxed">
+            Natychmiastowa filtracja złośliwego ruchu i ochrona serwerów przed przeciążeniami L3/L4/L7.
+          </p>
+        </div>
+
+        <!-- Service 2: VPN -->
+        <div class="bg-[#111111] border border-[#1f2937] rounded-2xl p-6 hover:border-[#22c55e]/60 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-[#050505] border border-[#14532d] flex items-center justify-center text-[#22c55e] mb-5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <h3 data-i18n="srv_2_title" class="text-lg font-bold text-white">Bezpieczny VPN Ałtajsk</h3>
+          <p data-i18n="srv_2_desc" class="mt-2 text-sm text-gray-400 leading-relaxed">
+            Szyfrowane tunele o niskim opóźnieniu z serwerami zlokalizowanymi bezpośrednio w Ałtajsku.
+          </p>
+        </div>
+
+        <!-- Service 3: Security Audit -->
+        <div class="bg-[#111111] border border-[#1f2937] rounded-2xl p-6 hover:border-[#22c55e]/60 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-[#050505] border border-[#14532d] flex items-center justify-center text-[#22c55e] mb-5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.3-4.3" />
+            </svg>
+          </div>
+          <h3 data-i18n="srv_3_title" class="text-lg font-bold text-white">Audyt Bezpieczeństwa</h3>
+          <p data-i18n="srv_3_desc" class="mt-2 text-sm text-gray-400 leading-relaxed">
+            Testy penetracyjne, wykrywanie luk w aplikacjach webowych oraz pełna analiza infrastruktury.
+          </p>
+        </div>
+
+        <!-- Service 4: Data Protection -->
+        <div class="bg-[#111111] border border-[#1f2937] rounded-2xl p-6 hover:border-[#22c55e]/60 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-[#050505] border border-[#14532d] flex items-center justify-center text-[#22c55e] mb-5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+            </svg>
+          </div>
+          <h3 data-i18n="srv_4_title" class="text-lg font-bold text-white">Ochrona Danych</h3>
+          <p data-i18n="srv_4_desc" class="mt-2 text-sm text-gray-400 leading-relaxed">
+            Szyfrowanie baz danych, kopie zapasowe odporne na ransomware i pełna zgodność z normami.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Why WeRonto Section -->
+    <section id="about" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-16 sm:py-20 border-t border-[#1f2937]/60">
+      <div class="bg-[#111111] border border-[#1f2937] rounded-3xl p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <span data-i18n="about_badge" class="text-xs font-mono uppercase tracking-widest text-[#22c55e]">Dlaczego WeRonto</span>
+          <h2 data-i18n="about_title" class="mt-3 text-3xl sm:text-4xl font-bold text-white leading-tight">
+            Cyfrowa tarcza dla całego Ałtajska
+          </h2>
+          <p data-i18n="about_desc" class="mt-4 text-gray-300 leading-relaxed">
+            Od 2021 roku budujemy bezpieczną przestrzeń cyfrową w Ałtajsku. Nasze lokalne węzły filtrujące oraz zespół ekspertów SOC monitorują sieć 24 godziny na dobę, aby firmy, instytucje i obywatele mogli korzystać z internetu bez obaw o ataki czy wycieki danych.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-[#050505] border border-[#1f2937] rounded-2xl p-5">
+            <div class="text-[#22c55e] font-mono text-sm font-bold">01 // LOKALNIE</div>
+            <p data-i18n="about_point_1" class="mt-2 text-sm text-gray-400">Infrastruktura zlokalizowana bezpośrednio na terenie Ałtajska.</p>
+          </div>
+          <div class="bg-[#050505] border border-[#1f2937] rounded-2xl p-5">
+            <div class="text-[#22c55e] font-mono text-sm font-bold">02 // SZYBKOŚĆ</div>
+            <p data-i18n="about_point_2" class="mt-2 text-sm text-gray-400">Minimalny narzut opóźnień dzięki własnym łączom światłowodowym.</p>
+          </div>
+          <div class="bg-[#050505] border border-[#1f2937] rounded-2xl p-5">
+            <div class="text-[#22c55e] font-mono text-sm font-bold">03 // PRYWATNOŚĆ</div>
+            <p data-i18n="about_point_3" class="mt-2 text-sm text-gray-400">Ścisła polityka braku logów i pełne szyfrowanie end-to-end.</p>
+          </div>
+          <div class="bg-[#050505] border border-[#1f2937] rounded-2xl p-5">
+            <div class="text-[#22c55e] font-mono text-sm font-bold">04 // WSPARCIE</div>
+            <p data-i18n="about_point_4" class="mt-2 text-sm text-gray-400">Dwujęzyczny zespół inżynierów gotowy do reakcji w 5 minut.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#1f2937] bg-[#050505] py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <!-- LOGO SLOT (Footer) -->
+      <!-- Вставьте свой логотип сюда / Wstaw swoje logo tutaj -->
+      <div class="flex items-center">
+        <div class="h-8 min-w-[32px] px-2 rounded-lg bg-[#111111] border border-[#14532d] flex items-center justify-center overflow-hidden">
+          <img src="logo.png" alt="Logo" class="h-6 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="hidden text-[10px] font-mono text-[#22c55e]">LOGO</span>
+        </div>
+      </div>
+
+      <p data-i18n="footer_copy" class="text-xs sm:text-sm text-gray-500 text-center">
+        © 2026 Ałtajsk. Wszelkie prawa zastrzeżone.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Bilingual & Form Logic -->
+  <script>
+    // Translation Dictionary: 'pl' = Ałtajski (pure Polish), 'ru' = Русский
+    const translations = {
+      pl: {
+        nav_about: "O nas",
+        nav_services: "Usługi",
+        nav_status: "Status",
+        hero_badge: "Cyberbezpieczeństwo w Ałtajsku",
+        hero_title: "Chronimy Twój internet w całym Ałtajsku",
+        hero_subtitle: "Lider ochrony sieciowej, zabezpieczeń przed atakami DDoS i prywatności cyfrowej dla firm oraz obywateli Ałtajska.",
+        hero_cta_primary: "Nasze usługi",
+        hero_cta_secondary: "O nas",
+        stat_1_label: "Uptime w Ałtajsku",
+        stat_2_label: "Zablokowanych ataków dzisiaj",
+        stat_3_label: "Opóźnienia w kraju",
+        stat_4_label: "Centrum Operacyjne (SOC)",
+        services_badge: "Rozwiązania",
+        services_title: "Nasze usługi ochrony",
+        services_subtitle: "Kompleksowe zabezpieczenia zaprojektowane z myślą o infrastrukturze sieciowej Ałtajska.",
+        srv_1_title: "Ochrona DDoS",
+        srv_1_desc: "Natychmiastowa filtracja złośliwego ruchu i ochrona serwerów przed przeciążeniami L3/L4/L7.",
+        srv_2_title: "Bezpieczny VPN Ałtajsk",
+        srv_2_desc: "Szyfrowane tunele o niskim opóźnieniu z serwerami zlokalizowanymi bezpośrednio w Ałtajsku.",
+        srv_3_title: "Audyt Bezpieczeństwa",
+        srv_3_desc: "Testy penetracyjne, wykrywanie luk w aplikacjach webowych oraz pełna analiza infrastruktury.",
+        srv_4_title: "Ochrona Danych",
+        srv_4_desc: "Szyfrowanie baz danych, kopie zapasowe odporne na ransomware i pełna zgodność z normami.",
+        about_badge: "Dlaczego WeRonto",
+        about_title: "Cyfrowa tarcza dla całego Ałtajska",
+        about_desc: "Od 2021 roku budujemy bezpieczną przestrzeń cyfrową w Ałtajsku. Nasze lokalne węzły filtrujące oraz zespół ekspertów SOC monitorują sieć 24 godziny na dobę, aby firmy, instytucje i obywatele mogli korzystać z internetu bez obaw o ataki czy wycieki danych.",
+        about_point_1: "Infrastruktura zlokalizowana bezpośrednio na terenie Ałtajska.",
+        about_point_2: "Minimalny narzut opóźnień dzięki własnym łączom światłowodowym.",
+        about_point_3: "Ścisła polityka braku logów i pełne szyfrowanie end-to-end.",
+        about_point_4: "Dwujęzyczny zespół inżynierów gotowy do reakcji w 5 minut.",
+        footer_copy: "© 2026 Ałtajsk. Wszelkie prawa zastrzeżone."
+      },
+      ru: {
+        nav_about: "О нас",
+        nav_services: "Услуги",
+        nav_status: "Статус",
+        hero_badge: "Кибербезопасность в Алтайске",
+        hero_title: "Защищаем ваш интернет по всему Алтайску",
+        hero_subtitle: "Лидер сетевой защиты, обороны от DDoS-атак и цифровой приватности для бизнеса и граждан Алтайска.",
+        hero_cta_primary: "Наши услуги",
+        hero_cta_secondary: "О нас",
+        stat_1_label: "Аптайм в Алтайске",
+        stat_2_label: "Заблокировано атак сегодня",
+        stat_3_label: "Задержка по стране",
+        stat_4_label: "Центр мониторинга (SOC)",
+        services_badge: "Решения",
+        services_title: "Наши услуги защиты",
+        services_subtitle: "Комплексная безопасность, разработанная для сетевой инфраструктуры Алтайска.",
+        srv_1_title: "Защита от DDoS",
+        srv_1_desc: "Мгновенная фильтрация вредоносного трафика и защита серверов от перегрузок L3/L4/L7.",
+        srv_2_title: "Безопасный VPN Алтайск",
+        srv_2_desc: "Шифрованные туннели с низкой задержкой и серверами, расположенными прямо в Алтайске.",
+        srv_3_title: "Аудит безопасности",
+        srv_3_desc: "Тесты на проникновение, поиск уязвимостей в веб-приложениях и полный анализ инфраструктуры.",
+        srv_4_title: "Защита данных",
+        srv_4_desc: "Шифрование баз данных, резервные копии с защитой от программ-вымогателей и соответствие стандартам.",
+        about_badge: "Почему WeRonto",
+        about_title: "Цифровой щит для всего Алтайска",
+        about_desc: "С 2021 года мы строим безопасное цифровое пространство в Алтайске. Наши локальные узлы фильтрации и команда экспертов SOC следят за сетью 24/7, чтобы бизнес, учреждения и граждане могли пользоваться интернетом без страха перед атаками и утечками данных.",
+        about_point_1: "Инфраструктура расположена непосредственно на территории Алтайска.",
+        about_point_2: "Минимальная задержка благодаря собственным оптоволоконным каналам.",
+        about_point_3: "Строгая политика отсутствия логов и сквозное шифрование.",
+        about_point_4: "Двуязычная команда инженеров, готовая отреагировать за 5 минут.",
+        footer_copy: "© 2026 Алтайск. Все права защищены."
+      }
+    };
+
+    let currentLang = 'pl';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update all translatable elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      // Update switcher button styles
+      const btnPl = document.getElementById('btn-pl');
+      const btnRu = document.getElementById('btn-ru');
+      const activeClasses = ['bg-[#22c55e]', 'text-black', 'shadow-[0_0_10px_rgba(34,197,94,0.3)]'];
+      const inactiveClasses = ['text-gray-400', 'hover:text-white'];
+
+      if (lang === 'pl') {
+        btnPl.classList.add(...activeClasses);
+        btnPl.classList.remove(...inactiveClasses);
+        btnRu.classList.remove(...activeClasses);
+        btnRu.classList.add(...inactiveClasses);
+      } else {
+        btnRu.classList.add(...activeClasses);
+        btnRu.classList.remove(...inactiveClasses);
+        btnPl.classList.remove(...activeClasses);
+        btnPl.classList.add(...inactiveClasses);
+      }
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
