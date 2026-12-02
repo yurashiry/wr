@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Nie znaleziono strony</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#050505] text-[#d1d5db] font-sans antialiased min-h-screen flex flex-col selection:bg-[#22c55e]/30 selection:text-[#00ff66] overflow-x-hidden">
+
+  <!-- Subtle Background Grid & Glow -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#111827_1px,transparent_1px),linear-gradient(to_bottom,#111827_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#00ff66]/10 blur-[130px] rounded-full"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="relative z-10 border-b border-[#1f2937] bg-[#050505]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- LOGO SLOT (Header) -->
+      <a href="index.html" class="flex items-center group focus:outline-none">
+        <div class="h-10 min-w-[40px] px-2 rounded-lg bg-[#111111] border border-[#14532d] flex items-center justify-center shadow-[0_0_15px_rgba(34,197,94,0.2)] group-hover:border-[#22c55e] transition-colors overflow-hidden">
+          <img src="logo.png" alt="Logo" class="h-8 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="hidden text-xs font-mono text-[#22c55e]">LOGO</span>
+        </div>
+      </a>
+
+      <span class="text-xs font-mono text-[#22c55e] bg-[#111111] border border-[#14532d] px-3 py-1 rounded-full">
+        STATUS // 404
+      </span>
+    </div>
+  </header>
+
+  <!-- Main 404 Content -->
+  <main class="relative z-10 flex-grow flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16">
+    <div class="max-w-2xl w-full text-center">
+      <!-- Terminal Badge -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#14532d] text-[#00ff66] text-xs font-mono font-medium mb-6 shadow-[0_0_20px_rgba(0,255,102,0.12)]">
+        <span class="w-2 h-2 rounded-full bg-[#00ff66] animate-pulse"></span>
+        <span>ERR_CONNECTION_NOT_FOUND</span>
+      </div>
+
+      <!-- Large Cyber 404 -->
+      <h1 class="text-7xl sm:text-9xl font-mono font-extrabold text-[#00ff66] tracking-tighter drop-shadow-[0_0_25px_rgba(0,255,102,0.35)] select-none">
+        404
+      </h1>
+
+      <!-- Headline -->
+      <h2 class="mt-4 text-2xl sm:text-4xl font-bold text-white tracking-tight">
+        Błąd 404 — Nie znaleziono strony
+      </h2>
+
+      <!-- Cybersecurity Message -->
+      <p class="mt-4 text-sm sm:text-base text-gray-400 max-w-lg mx-auto leading-relaxed">
+        Żądany zasób w sieci Ałtajsku został przeniesiony, usunięty lub zablokowany przez systemy bezpieczeństwa.
+      </p>
+
+      <!-- Terminal Box -->
+      <div class="mt-8 bg-[#111111] border border-[#1f2937] rounded-2xl p-4 sm:p-5 text-left font-mono text-xs sm:text-sm text-gray-400 max-w-md mx-auto">
+        <div class="flex items-center gap-2 text-[#22c55e] mb-2">
+          <span>&gt;_</span>
+          <span>diagnostyka_sieci.sh</span>
+        </div>
+        <p class="text-gray-300">Węzeł: <span class="text-white">Ałtajsk-SOC</span></p>
+        <p class="text-gray-300">Wynik: <span class="text-[#00ff66]">Ścieżka niedostępna</span></p>
+      </div>
+
+      <!-- Back to Home Button -->
+      <div class="mt-10">
+        <a href="index.html" class="inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-[#22c55e] hover:bg-[#00ff66] text-black font-semibold text-sm transition-all shadow-[0_0_25px_rgba(34,197,94,0.35)] hover:shadow-[0_0_35px_rgba(0,255,102,0.5)]">
+          Wróć na stronę główną
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-[#1f2937] bg-[#050505] py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <!-- LOGO SLOT (Footer) -->
+      <div class="flex items-center">
+        <div class="h-8 min-w-[32px] px-2 rounded-lg bg-[#111111] border border-[#14532d] flex items-center justify-center overflow-hidden">
+          <img src="logo.png" alt="Logo" class="h-6 w-auto object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="hidden text-[10px] font-mono text-[#22c55e]">LOGO</span>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-gray-500 text-center">
+        © 2026 Ałtajsk — Ochrona internetu w Ałtajsku
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
